@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Giới thiệu bản thân</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    background: url("https://images.unsplash.com/photo-1522383225653-ed111181a951") no-repeat center/cover;
+    position: relative;
+}
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(255,192,203,0.3), rgba(255,255,255,0.3));
+    backdrop-filter: blur(4px);
+    z-index: 0;
+}
+
+.sakura { pointer-events: none; position: absolute; top: -10px; border-radius: 50%; animation: fall linear infinite; }
+
+.page {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.5s;
+}
+.page.active { opacity: 1; visibility: visible; }
+
+.main {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    text-align: center;
+}
+.container {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.box {
+    width: 180px;
+    height: 220px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    font-weight: bold;
+    cursor: pointer;
+    background: rgba(255,255,255,0.5);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.8);
+    transition: 0.4s;
+    padding-top: 10px;
+}
+.box img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.box img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(255,182,193,0.8);
+}
+
+.box:hover { transform: translateY(-15px) scale(1.1); }
+#baoBox:hover { color: red; }
+#saBox:hover { color: #f8b6c1; }
+
+.box.left { transform: translateX(-700px); opacity: 0; }
+.box.right { transform: translateX(700px); opacity: 0; }
+
+.profile {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.5s ease;
+    z-index: 2;
+}
+.profile.active { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
+.profile.slideOut { transform: translate(-150%, -50%) scale(0.8); opacity: 0; }
+
+.card {
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 20px;
+    width: 320px;
+    position: relative;
+    z-index: 3;
+    text-align: left;
+}
+.card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 15px auto;
+}
+
+.back {
+    margin-top: 20px;
+    padding: 14px;
+    background: linear-gradient(45deg, pink, hotpink);
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    text-align: center;
+    transition: 0.3s;
+}
+.back:hover { transform: scale(1.08); box-shadow: 0 0 15px rgba(255,105,180,0.7); }
+.back:active { transform: scale(0.95); }
+
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(45deg, #87CEFA, #00BFFF);
+    padding: 14px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+    z-index: 10;
+    transition: 0.3s;
+}
+.music-btn:hover { transform: scale(1.08); box-shadow: 0 0 10px rgba(0,191,255,0.7); }
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(50vh) rotate(180deg) translateX(20px); }
+    100% { transform: translateY(110vh) rotate(360deg) translateX(-20px); }
+}
+
+@media (max-width: 500px) {
+    .box { width: 140px; height: 180px; font-size: 14px; }
+    .card { width: 90%; padding: 20px; }
+    .card img { width: 100px; height: 100px; }
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+    <div class="main">
+        <h1>🌸 GIỚI THIỆU BẢN THÂN 🌸</h1>
+        <div class="container">
+            <!-- BOX BẢO -->
+            <div id="baoBox" class="box" onclick="openProfile('bao')">
+                <img src="https://i.pinimg.com/736x/86/a0/bf/86a0bfd5939fddbc9482cac97099d1f3.jpg" alt="Avatar Bảo">
+                Phạm Gia Bảo
+            </div>
+            <!-- BOX SA -->
+            <div id="saBox" class="box" onclick="openProfile('sa')">
+                <img src="https://i.pinimg.com/736x/2b/ed/b4/2bedb425b8fd216c78490f8502ac7f38.jpg" alt="Avatar Sa">
+                Trường Sa
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PROFILE BẢO -->
+<div id="bao" class="profile">
+    <div class="card">
+        <img src="https://i.pinimg.com/736x/86/a0/bf/86a0bfd5939fddbc9482cac97099d1f3.jpg" alt="Avatar Bảo">
+        <h2>🌸 Profile 🌸</h2>
+        <p><b>Họ tên:</b> Phạm Gia Bảo</p>
+        <p><b>Quê quán:</b> Quảng Ngãi</p>
+        <p><b>Trường:</b> THPT V2T</p>
+        <p><b>Lớp:</b> 12C14</p>
+        <p><b>Sở thích:</b> Nghe nhạc, ăn uống, chơi game</p>
+        <p><b>Ước mơ:</b> IT, giám đốc</p>
+        <p><b>Tình trạng:</b> Độc thân</p>
+        <div class="back" onclick="goHome(this)">⬅ Quay lại</div>
+    </div>
+</div>
+
+<!-- PROFILE SA -->
+<div id="sa" class="profile">
+    <div class="card">
+        <img src="https://i.pinimg.com/736x/2b/ed/b4/2bedb425b8fd216c78490f8502ac7f38.jpg" alt="Avatar Sa">
+        <h2>🌸 Profile 🌸</h2>
+        <p><b>Tên:</b> Nguyễn Đăng Trường Sa</p>
+        <p><b>Trường:</b> THPT V2T</p>
+        <p><b>Lớp:</b> 12C14</p>
+        <p><b>Quê quán:</b> Bắc Ninh</p>
+        <p><b>Sở thích:</b> Nghe nhạc, chơi game, vẽ vời</p>
+        <p><b>Ước mơ:</b> Có bạn gái, bác sĩ thẩm mỹ</p>
+        <p><b>Tình trạng:</b> Thiếu gái</p>
+        <div class="back" onclick="goHome(this)">⬅ Quay lại</div>
+    </div>
+</div>
+
+<script>
+function openProfile(id) {
+    document.getElementById("baoBox").classList.add("left");
+    document.getElementById("saBox").classList.add("right");
+    setTimeout(() => {
+        document.getElementById("home").classList.remove("active");
+        document.getElementById(id).classList.add("active");
+    }, 400);
+}
+
+function goHome(btn) {
+    let profile = btn.closest(".profile");
+    profile.classList.add("slideOut");
+    setTimeout(() => {
+        profile.classList.remove("active","slideOut");
+        document.getElementById("home").classList.add("active");
+        document.getElementById("baoBox").classList.remove("left");
+        document.getElementById("saBox").classList.remove("right");
+    }, 400);
+}
+
+// SAKURA
+for (let i = 0; i < 25; i++) {
+    let s = document.createElement("div");
+    s.className = "sakura";
+    let size = 5 + Math.random() * 8;
+    s.style.width = size + "px";
+    s.style.height = size + "px";
+    s.style.background = `rgba(255, ${180 + Math.random()*50}, ${200 + Math.random()*50}, 0.8)`;
+    s.style.left = Math.random()*100+"vw";
+    s.style.animationDuration = (5+Math.random()*5)+"s";
+    document.body.appendChild(s);
+}
+
+// MUSIC BUTTON
+let music = document.getElementById("bgMusic");
+let musicBtn = document.getElementById("musicBtn");
+let musicStarted = false;
+
+document.addEventListener("click", () => {
+    if (!musicStarted) {
+        music.play();
+        musicStarted = true;
+        musicBtn.textContent = "🎵 Nhạc: BẬT";
+    }
+}, { once: true });
+
+musicBtn.addEventListener("click", () => {
+    if (music.paused) {
+        music.play();
+        musicBtn.textContent = "🎵 Nhạc: BẬT";
+    } else {
+        music.pause();
+        musicBtn.textContent = "🎵 Nhạc: TẮT";
+    }
+});
+</script>
+
+</body>
+</html>
